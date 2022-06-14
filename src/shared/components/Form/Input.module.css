@@ -1,0 +1,8 @@
+.inputStyles {
+  width: 100%;
+  padding: 0.4rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  outline: none;
+  border: 1px solid var(--main-color-300);
+}

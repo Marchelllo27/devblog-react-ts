@@ -1,0 +1,21 @@
+.button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  background-color: var(--secondary-color);
+  color: white;
+  width: 100%;
+  padding: 0.5rem 0;
+  border-radius: 4px;
+  font-size: 1.3rem;
+  transition: 0.5s ease;
+}
+
+.button:hover,
+.button:active {
+  background-color: var(--secondary-color-600);
+}
+
+.button:focus {
+  outline: none;
+}

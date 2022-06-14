@@ -1,0 +1,48 @@
+.form {
+  width: 85%;
+  max-width: 22rem;
+  margin: 0 auto;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  color: #636363;
+  text-align: center;
+}
+
+.userLogo {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  font-size: 3rem;
+  margin-top: -3rem;
+  background-color: var(--secondary-color);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.formBox {
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.form h1 {
+  font-weight: 400;
+}
+
+.formControl {
+  width: 100%;
+}
+
+.forgot {
+  width: 100%;
+  background-color: #ecf0f1;
+  padding: 1rem 0;
+  font-size: 0.8rem;
+  margin-top: 3rem;
+  color: var(--main-color-400);
+}
