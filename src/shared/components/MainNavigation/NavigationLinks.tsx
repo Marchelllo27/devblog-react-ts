@@ -1,46 +1,40 @@
+import React from "react";
 import { NavLink } from "react-router-dom";
 import { IconContext } from "react-icons";
-import { AiFillHome } from "react-icons/ai";
-import { AiFillRead } from "react-icons/ai";
-import { RiLoginBoxFill } from "react-icons/ri";
-import { MdContactMail } from "react-icons/md";
-import { BiSupport } from "react-icons/bi";
+
+// STYLES
 import classes from "./NavigationLinks.module.css";
+import linksData from "./NavLinksData";
 
 interface Props {
   forMobileMenu?: boolean;
 }
 
 const NavigationLinks: React.FC<Props> = props => {
+  const clickLinkHandler = (e: React.MouseEvent) => {
+    console.log(e);
+    console.log(e.target);
+  };
+
+  // MOBILE NAVIGATION LINKS
   if (props.forMobileMenu) {
     return (
       <IconContext.Provider value={{ className: classes.icons }}>
-        <ul className={classes.mobileLinks}>
-          <li>
-            <AiFillHome />
-            <NavLink to="/">Home</NavLink>
-          </li>
-          <li>
-            <AiFillRead />
-            <NavLink to="/blogs">Blogs</NavLink>
-          </li>
-          <li>
-            <RiLoginBoxFill />
-            <NavLink to="/auth">Login</NavLink>
-          </li>
-          <li>
-            <MdContactMail />
-            <NavLink to="/contact">Contact</NavLink>
-          </li>
-          <li>
-            <BiSupport />
-            <NavLink to="/contact">Support</NavLink>
-          </li>
+        <ul className={classes.mobileLinks} onClick={clickLinkHandler}>
+          {linksData.map(link => (
+            <li>
+              <NavLink to={link.path}>
+                {link.icon}
+                <span className={classes.title}>{link.title}</span>
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </IconContext.Provider>
     );
   }
 
+  // DESKTOP NAVIGATION LINKS
   return (
     <ul className={classes.ul}>
       <li>

@@ -10,7 +10,7 @@ ul a {
   gap: 1rem;
 }
 
-.mobileLinks li {
+.mobileLinks li a {
   width: 100%;
   border-radius: 5px;
   padding: 1rem;
@@ -20,6 +20,25 @@ ul a {
   display: flex;
   align-items: center;
   gap: 1rem;
+  transition: var(--fast) ease;
+}
+
+.mobileLinks li {
+  width: 100%;
+}
+
+.mobileLinks li:hover a,
+.mobileLinks li:active a {
+  background-color: var(--secondary-color-1000);
+}
+
+.title {
+  transition: var(--fast) ease;
+}
+
+.mobileLinks li:hover .title,
+.mobileLinks li:active .title {
+  letter-spacing: 0.2rem;
 }
 
 .icons {
@@ -33,7 +52,7 @@ ul a {
   }
 
   ul li a {
-    transition: 0.5s ease;
+    transition: var(--fast) ease;
   }
 
   ul li a:hover,

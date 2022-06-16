@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { ReactDOM, useContext } from "react";
 import { Link } from "react-router-dom";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { AiOutlineClose } from "react-icons/ai";
@@ -8,12 +8,13 @@ import classes from "./MainNavigation.module.css";
 import MobileMenu from "./MobileMenu";
 import Backdrop from "../../UIElements/backdrop";
 import NavigationLinks from "./NavigationLinks";
+import UIContext from "../../../store/UIContext";
 
 const MainNavigation = () => {
-  const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
+  const UICtx = useContext(UIContext);
 
   const toggleMobileMenu = () => {
-    setShowMobileMenu(prevState => !prevState);
+    UICtx.toggleMobileMenu();
   };
 
   return (
@@ -23,7 +24,7 @@ const MainNavigation = () => {
       </div>
 
       {/* MOBILE NAVIGATION */}
-      {!showMobileMenu ? (
+      {!UICtx.showMenu ? (
         <HiMenuAlt3
           className={classes.hamburgerIcon}
           onClick={toggleMobileMenu}
@@ -34,9 +35,11 @@ const MainNavigation = () => {
           onClick={toggleMobileMenu}
         />
       )}
-      {showMobileMenu && <Backdrop onClose={toggleMobileMenu} />}
-
-      <MobileMenu show={showMobileMenu} />
+      {UICtx.showMenu && <Backdrop onClose={toggleMobileMenu} />}
+      {ReactDOM.createPortal(
+        <MobileMenu show={UICtx.showMenu} />,
+        document.getElementById("overlay")!
+      )}
 
       {/* DESKTOP NAVIGATION 768px+ */}
       <NavigationLinks />
