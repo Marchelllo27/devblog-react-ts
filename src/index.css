@@ -5,17 +5,28 @@
 body {
   margin: 0;
   font-family: "Roboto", sans-serif;
+  overflow: hidden;
 
+  --nav-header-height: 4rem;
+
+  --main-color-800: #3c3c3c;
+  --main-color-700: #4d4d4d;
   --main-color-600: #636363;
   --main-color-500: #7d7c7c;
   --main-color-400: #9d9d9d;
   --main-color-300: #b4b4b4;
-  --secondary-color: #60c7c0;
+  --secondary-color-500: #60c7c0;
   --secondary-color-600: #499f99;
 
   --error-100: #f1acc9;
   --error-300: #ef4343;
   --error-500: #a10c4a;
+
+  --very-fast: 0.2s;
+  --fast: 0.3s;
+  --medium: 0.5s;
+  --slow: 0.7s;
+  --very-slow: 1s;
 }
 
 ul,

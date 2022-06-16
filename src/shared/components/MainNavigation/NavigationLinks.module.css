@@ -1,0 +1,43 @@
+ul {
+  display: none;
+}
+
+ul a {
+  font-weight: 600;
+}
+
+.mobileLinks {
+  gap: 1rem;
+}
+
+.mobileLinks li {
+  width: 100%;
+  border-radius: 5px;
+  padding: 1rem;
+  color: white;
+  font-size: 1.2rem;
+  background-color: var(--secondary-color-500);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icons {
+  font-size: 1.8rem;
+}
+
+@media (min-width: 768px) {
+  ul {
+    display: flex;
+    gap: 3rem;
+  }
+
+  ul li a {
+    transition: 0.5s ease;
+  }
+
+  ul li a:hover,
+  ul li a:active {
+    color: var(--main-color-600);
+  }
+}

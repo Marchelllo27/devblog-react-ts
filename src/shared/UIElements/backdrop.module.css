@@ -1,0 +1,9 @@
+.backdrop {
+  position: absolute;
+  top: var(--nav-header-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--nav-header-height));
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
