@@ -3,8 +3,14 @@ import { Route, Routes } from "react-router-dom";
 import MainNavigation from "./shared/components/MainNavigation/MainNavigation";
 import HomePage from "./home/page/HomePage";
 import Blogs from "./Blogs/page/Blogs";
-import Auth from "./Auth/page/Auth";
+import Auth from "./Auth/page/Login";
 import NotFoundPage from "./404/page/NotFoundPage";
+import Signup from "./Auth/page/Signup";
+import Contact from "./dummy-pages/Contact";
+import Support from "./dummy-pages/Support";
+
+
+
 function App() {
   return (
     <>
@@ -13,7 +19,10 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="blogs" element={<Blogs />} />
-          <Route path="auth" element={<Auth />} />
+          <Route path="login" element={<Auth />} />
+          <Route path="signup" element={<Signup />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="support" element={<Support />} />
           {/* if url not match any route */}
           <Route path="*" element={<NotFoundPage />}></Route>{" "}
         </Routes>

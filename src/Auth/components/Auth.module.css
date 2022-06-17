@@ -1,4 +1,11 @@
-.form {
+.section {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
   width: 85%;
   max-width: 22rem;
   margin: 0 auto;
@@ -12,20 +19,20 @@
   text-align: center;
 }
 
-.userLogo {
+.userIconBox {
   width: 6rem;
   height: 6rem;
   border-radius: 50%;
   font-size: 3rem;
   margin-top: -3rem;
-  background-color: var(--secondary-color);
+  background-color: var(--secondary-color-500);
   color: white;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.formBox {
+.form {
   width: 100%;
   padding: 0 2rem;
 }
@@ -38,11 +45,13 @@
   width: 100%;
 }
 
-.forgot {
+.wantSignup {
   width: 100%;
   background-color: #ecf0f1;
   padding: 1rem 0;
   font-size: 0.8rem;
   margin-top: 3rem;
   color: var(--main-color-400);
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 6px;
 }

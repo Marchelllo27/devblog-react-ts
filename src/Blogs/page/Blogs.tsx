@@ -2,7 +2,7 @@
 
 const Blogs = () => {
   return (
-    <div>Blogs</div>
+    <div className="center">Blogs</div>
   )
 }
 

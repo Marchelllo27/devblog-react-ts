@@ -1,4 +1,5 @@
-import React, { ReactDOM, useContext } from "react";
+import { useContext } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { AiOutlineClose } from "react-icons/ai";
@@ -12,10 +13,9 @@ import UIContext from "../../../store/UIContext";
 
 const MainNavigation = () => {
   const UICtx = useContext(UIContext);
+  const toggleMobileMenu = UICtx.toggleMobileMenu;
 
-  const toggleMobileMenu = () => {
-    UICtx.toggleMobileMenu();
-  };
+  const backdrop = UICtx.showMenu && <Backdrop onClose={toggleMobileMenu} />;
 
   return (
     <header className={classes.header}>
@@ -35,13 +35,14 @@ const MainNavigation = () => {
           onClick={toggleMobileMenu}
         />
       )}
-      {UICtx.showMenu && <Backdrop onClose={toggleMobileMenu} />}
-      {ReactDOM.createPortal(
+
+      {createPortal(backdrop, document.getElementById("backdrop")!)}
+      {createPortal(
         <MobileMenu show={UICtx.showMenu} />,
         document.getElementById("overlay")!
       )}
 
-      {/* DESKTOP NAVIGATION 768px+ */}
+      {/* DESKTOP NAVIGATION */}
       <NavigationLinks />
     </header>
   );

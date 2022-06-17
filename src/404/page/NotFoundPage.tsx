@@ -1,7 +1,7 @@
 
 
 const NotFoundPage = () => {
-  return <div>NotFoundPage</div>;
+  return <div className="center">404 Not Found Page</div>;
 };
 
 export default NotFoundPage;

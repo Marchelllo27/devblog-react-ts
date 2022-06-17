@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
 import { IconContext } from "react-icons";
+import UIContext from "../../../store/UIContext";
 
 // STYLES
 import classes from "./NavigationLinks.module.css";
@@ -11,9 +12,12 @@ interface Props {
 }
 
 const NavigationLinks: React.FC<Props> = props => {
+  const UICtx = useContext(UIContext);
+
   const clickLinkHandler = (e: React.MouseEvent) => {
-    console.log(e);
-    console.log(e.target);
+    if ((e.target as HTMLElement).localName !== "ul") {
+      UICtx.closeMobileMenu();
+    }
   };
 
   // MOBILE NAVIGATION LINKS
@@ -22,7 +26,7 @@ const NavigationLinks: React.FC<Props> = props => {
       <IconContext.Provider value={{ className: classes.icons }}>
         <ul className={classes.mobileLinks} onClick={clickLinkHandler}>
           {linksData.map(link => (
-            <li>
+            <li key={link.id}>
               <NavLink to={link.path}>
                 {link.icon}
                 <span className={classes.title}>{link.title}</span>
@@ -44,7 +48,10 @@ const NavigationLinks: React.FC<Props> = props => {
         <NavLink to="/blogs">Blogs</NavLink>
       </li>
       <li>
-        <NavLink to="/auth">Login</NavLink>
+        <NavLink to="/login">Login</NavLink>
+      </li>
+      <li>
+        <NavLink to="/signup">Sign Up</NavLink>
       </li>
     </ul>
   );

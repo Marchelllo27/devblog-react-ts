@@ -1,8 +1,7 @@
 import { useState, ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 // ICONS
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
+import { AiOutlineUser } from "react-icons/ai";
 //COMPONENTS
 import Input from "../../shared/components/Form/Input";
 import Button from "../../shared/components/Form/Button";
@@ -42,13 +41,14 @@ const LoginForm: React.FC<formProps> = props => {
   };
 
   return (
-    <div className="center" style={{ height: "100%" }}>
-      <form className={classes.form} onSubmit={submitHandler}>
-        <div className={classes.userLogo}>
-          <FontAwesomeIcon icon={faUser} />
+    <section className={classes.section}>
+      <div className={classes.wrapper}>
+
+        <div className={classes.userIconBox}>
+          <AiOutlineUser />
         </div>
 
-        <div className={classes.formBox}>
+        <form className={classes.form} onSubmit={submitHandler}>
           <h1>Login</h1>
           <div className={classes.formControl}>
             <Input
@@ -78,15 +78,15 @@ const LoginForm: React.FC<formProps> = props => {
           </div>
           <Button type="submit">Login</Button>
           {error && <small className="error">{error}</small>}
-        </div>
+        </form>
 
-        <div className={classes.forgot}>
-          <Link to="/">
+        <div className={classes.wantSignup}>
+          <Link to="/signup">
             <p>Don&apos;t have an account?</p>
           </Link>
         </div>
-      </form>
-    </div>
+      </div>
+    </section>
   );
 };
 
