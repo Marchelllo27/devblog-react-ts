@@ -13,7 +13,7 @@ import UIContext from "../../../store/UIContext";
 
 const MainNavigation = () => {
   const UICtx = useContext(UIContext);
-  const toggleMobileMenu = UICtx.toggleMobileMenu;
+  const { toggleMobileMenu } = UICtx;
 
   const backdrop = UICtx.showMenu && <Backdrop onClose={toggleMobileMenu} />;
 

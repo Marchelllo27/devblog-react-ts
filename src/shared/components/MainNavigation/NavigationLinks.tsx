@@ -16,7 +16,7 @@ const NavigationLinks: React.FC<Props> = props => {
 
   const clickLinkHandler = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).localName !== "ul") {
-      UICtx.closeMobileMenu();
+      UICtx.toggleMobileMenu();
     }
   };
 

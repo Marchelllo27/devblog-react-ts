@@ -4,7 +4,6 @@ import { FieldProps } from "formik";
 interface Props extends FieldProps {
   label: string;
   name: string;
-  errortext: string;
   type?: string;
   required?: boolean;
 }

@@ -3,7 +3,7 @@ import { AiFillRead } from "react-icons/ai";
 import { AiOutlineUser } from "react-icons/ai";
 import { MdContactMail } from "react-icons/md";
 import { BiSupport } from "react-icons/bi";
-import { IoAccessibilitySharp } from "react-icons/io5";
+import LockIcon from "@mui/icons-material/Lock";
 
 const navLinksData = [
   {
@@ -28,7 +28,7 @@ const navLinksData = [
     id: "l4",
     title: "Signup",
     path: "/signup",
-    icon: <IoAccessibilitySharp />,
+    icon: <LockIcon />,
   },
   {
     id: "l5",

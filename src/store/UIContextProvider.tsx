@@ -13,18 +13,9 @@ const UIContextProvider: React.FC<ProviderProps> = props => {
     setShowMenu(prevState => !prevState);
   };
 
-  const openMobileMenuHandler = () => {
-    setShowMenu(true);
-  };
-  const closeMobileMenuHandler = () => {
-    setShowMenu(false);
-  };
-
   const contextValue: UIContextType = {
     showMenu,
     toggleMobileMenu,
-    openMobileMenu: openMobileMenuHandler,
-    closeMobileMenu: closeMobileMenuHandler,
   };
 
   return (

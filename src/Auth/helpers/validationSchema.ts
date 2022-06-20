@@ -16,6 +16,10 @@ let schema = yup.object().shape({
     .number()
     .typeError("Must be numbers")
     .required("Phone number is required"),
+  terms: yup
+    .boolean()
+    .required("The terms and conditions must be accepted.")
+    .oneOf([true], "The terms and conditions must be accepted."),
 });
 
 export default schema;

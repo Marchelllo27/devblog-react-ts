@@ -1,52 +1,26 @@
-import { useState } from "react";
-import { Field, Formik, Form, FormikHelpers } from "formik";
-
+import { Field, Formik, Form } from "formik";
+import { Link } from "react-router-dom";
 // MUI IMPORTS
-import {
-  Paper,
-  Container,
-  Typography,
-  TextField,
-  InputAdornment,
-  IconButton,
-  Button,
-} from "@mui/material";
+import { Paper, Typography, Button } from "@mui/material";
 import LockIcon from "@mui/icons-material/Lock";
 import { Box } from "@mui/system";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { FormGroup, Checkbox, FormControlLabel } from "@mui/material";
 // EXTRA IMPORTS
-import schemaValidation from "../helpers/validationSchema";
-import PasswordField from "./PasswordInput";
 import CustomInput from "./CustomInput";
-import {
-  FormValuesTypes,
-  initialValues,
-  SignUpFormProps,
-} from "../helpers/util";
+import CheckboxInput from "./ChechboxInput";
+import PasswordInput from "./PasswordInput";
+import { initialValues, SignUpFormProps } from "../helpers/util";
+import schemaValidation from "../helpers/validationSchema";
 // STYLES
 import classes from "./SignupForm.module.css";
-import PasswordInput from "./PasswordInput";
 
 const SignupForm: React.FC<SignUpFormProps> = props => {
-  const [showPassword, setShowPassword] = useState(false);
-  const handleClickShowPassword = () => {
-    setShowPassword(prevState => !prevState);
-  };
-
-  // const [checked, setChecked] = useState(true);
-  // const handleCheck = () => {
-  //   setChecked(prevState => !prevState);
-  // };
-
   return (
-    <Container className={classes.container} maxWidth="xs">
       <Paper variant="elevation" elevation={3} className={classes.paper}>
         <Box className={classes.lockIconBox}>
           <LockIcon className={classes.lockIcon} />
         </Box>
         <Typography
-          variant="h5"
+          variant="h4"
           component="h1"
           m={3}
           color={"var(--main-color-500)"}
@@ -105,22 +79,11 @@ const SignupForm: React.FC<SignUpFormProps> = props => {
                 component={CustomInput}
               />
 
-              {/* <FormGroup>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={checked}
-                  onChange={handleCheck}
-                  sx={{
-                    "&.Mui-checked": {
-                      color: "var(--secondary-color-500)",
-                    },
-                  }}
-                />
-              }
-              label="I accept the terms and conditions."
-            />
-          </FormGroup> */}
+              <Field
+                label="I accept the terms and conditions."
+                name="terms"
+                component={CheckboxInput}
+              />
 
               <Button
                 variant="contained"
@@ -133,8 +96,13 @@ const SignupForm: React.FC<SignUpFormProps> = props => {
             </Form>
           )}
         </Formik>
+              <div className={classes.wantSignup}>
+                <Link to="/login">
+                  Have an account?
+                  <em style={{ fontWeight: "600" }}>Please Login! &larr;</em>
+                </Link>
+              </div>
       </Paper>
-    </Container>
   );
 };
 

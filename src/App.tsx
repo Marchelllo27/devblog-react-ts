@@ -25,6 +25,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <footer>Footer</footer>
     </>
   );
 }

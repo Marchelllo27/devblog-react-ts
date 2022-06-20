@@ -7,6 +7,7 @@ export interface FormValuesTypes {
   password: string;
   confirmPassword: string;
   phoneNumber: string;
+  terms: boolean;
 }
 
 export interface SignUpFormProps {
@@ -23,4 +24,5 @@ export const initialValues: FormValuesTypes = {
   password: "",
   confirmPassword: "",
   phoneNumber: "",
+  terms: true,
 };
