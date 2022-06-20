@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Field, Formik, Form, FormikHelpers } from "formik";
+
+// MUI IMPORTS
 import {
   Paper,
   Container,
@@ -10,30 +13,31 @@ import {
 } from "@mui/material";
 import LockIcon from "@mui/icons-material/Lock";
 import { Box } from "@mui/system";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Checkbox from "@mui/material/Checkbox";
-
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { FormGroup, Checkbox, FormControlLabel } from "@mui/material";
+// EXTRA IMPORTS
+import schemaValidation from "../helpers/validationSchema";
+import PasswordField from "./PasswordInput";
+import CustomInput from "./CustomInput";
+import {
+  FormValuesTypes,
+  initialValues,
+  SignUpFormProps,
+} from "../helpers/util";
+// STYLES
 import classes from "./SignupForm.module.css";
+import PasswordInput from "./PasswordInput";
 
-const SignupForm = () => {
+const SignupForm: React.FC<SignUpFormProps> = props => {
   const [showPassword, setShowPassword] = useState(false);
-  const [password, setPassword] = useState("");
-  const [checked, setChecked] = useState(true);
-
-  const handleCheck = () => {
-    setChecked(prevState => !prevState);
-  };
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(event.target.value);
-  };
-
   const handleClickShowPassword = () => {
     setShowPassword(prevState => !prevState);
   };
+
+  // const [checked, setChecked] = useState(true);
+  // const handleCheck = () => {
+  //   setChecked(prevState => !prevState);
+  // };
 
   return (
     <Container className={classes.container} maxWidth="xs">
@@ -50,83 +54,85 @@ const SignupForm = () => {
           Sign up
         </Typography>
 
-        <form className={classes.form}>
-          <Box className={classes.nameControl}>
-            <TextField
-              label="First Name"
-              type="text"
-              id="firstName"
-              name="firstName"
-              required
-            />
-            <TextField
-              label="Last Name"
-              type="text"
-              id="lastName"
-              name="lastName"
-              required
-            />
-          </Box>
+        <Formik
+          initialValues={initialValues}
+          validationSchema={schemaValidation}
+          onSubmit={(values, actions) => props.onSubmitForm(values, actions)}
+        >
+          {({ isSubmitting }) => (
+            <Form className={classes.form}>
+              <Box className={classes.nameControl}>
+                <Field
+                  label="First Name"
+                  name="firstname"
+                  component={CustomInput}
+                  required
+                />
 
-          <TextField
-            label="Email"
-            type="email"
-            id="email"
-            name="email"
-            required
-          />
-          <TextField
-            label="Password"
-            type={showPassword ? "text" : "password"}
-            id="password"
-            name="password"
-            value={password}
-            onChange={handleChange}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    aria-label="toggle password visibility"
-                    onClick={handleClickShowPassword}
-                    edge="end"
-                  >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-            required
-          />
-          <TextField
-            label="Phone Number"
-            type="text"
-            id="phoneNumber"
-            name="phoneNumber"
-            required
-          />
+                <Field
+                  label="Last Name"
+                  name="lastname"
+                  required
+                  component={CustomInput}
+                />
+              </Box>
 
-          <FormGroup>
+              <Field
+                label="Email address"
+                name="email"
+                required
+                component={CustomInput}
+              />
+
+              <Field
+                label="Password"
+                name="password"
+                required
+                component={PasswordInput}
+              />
+
+              <Field
+                label="Confirm Password"
+                name="confirmPassword"
+                required
+                component={PasswordInput}
+              />
+
+              <Field
+                label="Phone Number"
+                name="phoneNumber"
+                required
+                component={CustomInput}
+              />
+
+              {/* <FormGroup>
             <FormControlLabel
               control={
                 <Checkbox
                   checked={checked}
                   onChange={handleCheck}
-                  defaultChecked
                   sx={{
                     "&.Mui-checked": {
-                      "color": "var(--secondary-color-500)",
+                      color: "var(--secondary-color-500)",
                     },
                   }}
                 />
               }
-              label="I want to receive inspiration, marketing promotions and updates via email."
+              label="I accept the terms and conditions."
             />
-          </FormGroup>
+          </FormGroup> */}
 
-          <Button variant="contained" className={classes.signupButton}>
-            Sign Up!
-          </Button>
-        </form>
+              <Button
+                variant="contained"
+                className={classes.signupButton}
+                type="submit"
+                disabled={isSubmitting}
+              >
+                Sign Up!
+              </Button>
+            </Form>
+          )}
+        </Formik>
       </Paper>
     </Container>
   );

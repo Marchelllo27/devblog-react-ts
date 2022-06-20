@@ -9,8 +9,6 @@ import Signup from "./Auth/page/Signup";
 import Contact from "./dummy-pages/Contact";
 import Support from "./dummy-pages/Support";
 
-
-
 function App() {
   return (
     <>
@@ -24,7 +22,7 @@ function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="support" element={<Support />} />
           {/* if url not match any route */}
-          <Route path="*" element={<NotFoundPage />}></Route>{" "}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
     </>
