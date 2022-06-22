@@ -7,7 +7,7 @@ const HomePage = () => {
     <section>
       <Avatar
         alt="My Photo - Tofan Marc"
-        src="/me2.jpeg"
+        src="/me1.jpg"
         className={classes.avatar}
       />
       <Box className={classes.text}>
