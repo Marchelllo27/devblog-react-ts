@@ -40,7 +40,7 @@ const NavigationLinks: React.FC<Props> = props => {
 
   // DESKTOP NAVIGATION LINKS
   return (
-    <ul className={classes.ul}>
+    <ul className={classes.desktopLinks}>
       <li>
         <NavLink to="/">Home</NavLink>
       </li>

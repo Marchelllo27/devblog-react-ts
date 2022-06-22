@@ -1,0 +1,9 @@
+.customInput {
+  position: relative;
+}
+
+.customInput .MuiFormHelperText-root.Mui-error {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}

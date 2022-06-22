@@ -11,6 +11,7 @@ const Auth: React.FC = props => {
     // http request to find user
     console.log(values);
     console.log(actions);
+    actions.resetForm();
   };
 
   return <LoginForm onSubmitForm={submitFormHandler} />;

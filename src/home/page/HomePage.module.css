@@ -1,0 +1,30 @@
+section {
+  margin-top: 5rem;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar {
+  width: 15rem;
+  height: 15rem;
+  margin-bottom: 6rem;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.text {
+  font-family: "Ubuntu", sans-serif;
+  text-align: center;
+}
+
+.text h1 {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+.text p {
+  font-family: inherit;
+  font-size: 1.3rem;
+}

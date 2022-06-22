@@ -9,7 +9,7 @@ import { Box } from "@mui/system";
 import { AiOutlineUser } from "react-icons/ai";
 
 // EXTRA IMPORTS
-import schemaValidation from "../helpers/validationSchema";
+import {loginSchemaValidation} from "../helpers/validationSchema";
 import CustomInput from "./CustomInput";
 // STYLES
 import classes from "./LoginForm.module.css";
@@ -34,7 +34,7 @@ const initialValues: ValuesTypes = {
 
 const LoginForm: React.FC<LoginFormProps> = props => {
   return (
-    <Container className={classes.container} maxWidth="xs">
+
       <Paper variant="elevation" elevation={3} className={classes.paper}>
         <Box className={classes.lockIconBox}>
           <AiOutlineUser className={classes.lockIcon} />
@@ -50,7 +50,7 @@ const LoginForm: React.FC<LoginFormProps> = props => {
 
         <Formik
           initialValues={initialValues}
-          validationSchema={schemaValidation}
+          validationSchema={loginSchemaValidation}
           onSubmit={(values, actions) => props.onSubmitForm(values, actions)}
         >
           {({ isSubmitting }) => (
@@ -86,7 +86,6 @@ const LoginForm: React.FC<LoginFormProps> = props => {
           </Link>
         </div>
       </Paper>
-    </Container>
   );
 };
 

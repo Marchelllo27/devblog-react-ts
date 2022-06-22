@@ -5,7 +5,6 @@
   width: 60%;
   height: calc(100vh - var(--nav-header-height));
   background-color: white;
-  color: var(--secondary-color-500);
   padding: 1rem 0.5rem;
   z-index: 1100;
 }

@@ -1,9 +1,18 @@
+import AllBlogs from "../components/AllBlogs";
+
+import dummyBlogItems from "../../utils/dumy-blogs";
 
 
-const Blogs = () => {
-  return (
-    <div className="center">Blogs</div>
-  )
+export interface BlogType {
+  title: string;
+  imageUrl: string;
+  excerpt: string;
+  date: string;
+  slug: string;
 }
 
-export default Blogs
+const Blogs = () => {
+  return <AllBlogs blogs={dummyBlogItems} />;
+};
+
+export default Blogs;

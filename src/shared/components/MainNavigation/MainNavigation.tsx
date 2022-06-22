@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { AiOutlineClose } from "react-icons/ai";
+import WebhookIcon from "@mui/icons-material/Webhook";
 //Styles
 import classes from "./MainNavigation.module.css";
 //Components
@@ -20,7 +21,9 @@ const MainNavigation = () => {
   return (
     <header className={classes.header}>
       <div className={classes.logo}>
-        <Link to="/">Logo</Link>
+        <Link to="/">
+          <WebhookIcon fontSize="large" />
+        </Link>
       </div>
 
       {/* MOBILE NAVIGATION */}

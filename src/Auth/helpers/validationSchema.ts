@@ -1,6 +1,6 @@
 import * as yup from "yup";
 
-let schema = yup.object().shape({
+let signUpSchema = yup.object().shape({
   firstname: yup.string().required("Firstname is required"),
   lastname: yup.string().required("Lastname is required"),
   email: yup.string().email("Email is not valid").required("Email is required"),
@@ -22,7 +22,15 @@ let schema = yup.object().shape({
     .oneOf([true], "The terms and conditions must be accepted."),
 });
 
-export default schema;
+export default signUpSchema;
+
+export const loginSchemaValidation = yup.object().shape({
+  email: yup.string().email("Email is not valid").required("Email is required"),
+  password: yup
+    .string()
+    .min(5, "Minimum 5 characters")
+    .required("Password is required"),
+});
 
 // Exemple
 // const passwordRules = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}$/;

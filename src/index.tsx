@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { StyledEngineProvider } from "@mui/material";
+import MUIThemeProvider from "./theme";
 
 import UIContextProvider from "./store/UIContextProvider";
 import App from "./App";
@@ -15,7 +16,9 @@ root.render(
     <BrowserRouter>
       <UIContextProvider>
         <StyledEngineProvider injectFirst>
-          <App />
+          <MUIThemeProvider>
+            <App />
+          </MUIThemeProvider>
         </StyledEngineProvider>
       </UIContextProvider>
     </BrowserRouter>

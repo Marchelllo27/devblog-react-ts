@@ -1,9 +1,5 @@
-ul {
+.desktopLinks {
   display: none;
-}
-
-ul a {
-  font-weight: 600;
 }
 
 .mobileLinks {
@@ -15,8 +11,9 @@ ul a {
   border-radius: 5px;
   padding: 1rem;
   color: white;
+  font-weight: 600;
   font-size: 1.2rem;
-  background-color: var(--secondary-color-500);
+  background-color: var(--main-color-500);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -29,7 +26,7 @@ ul a {
 
 .mobileLinks li:hover a,
 .mobileLinks li:active a {
-  background-color: var(--secondary-color-1000);
+  background-color: var(--main-color-700);
 }
 
 .title {
@@ -46,17 +43,18 @@ ul a {
 }
 
 @media (min-width: 768px) {
-  ul {
+  .desktopLinks {
     display: flex;
     gap: 3rem;
   }
 
-  ul li a {
+ .desktopLinks li a {
+  font-weight: 600;
     transition: var(--fast) ease;
   }
 
-  ul li a:hover,
-  ul li a:active {
-    color: var(--main-color-600);
+  .desktopLinks li a:hover,
+  .desktopLinks li a:active {
+    color: var(--secondary-color-600);
   }
 }

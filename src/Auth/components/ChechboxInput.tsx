@@ -29,7 +29,7 @@ const MyCheckBox: React.FC<Props> = props => {
             sx={{
               color: "#d32f2f",
               "&.Mui-checked": {
-                color: "var(--secondary-color-500)"
+                color: "var(--main-color-500)"
               }
             }}
           />

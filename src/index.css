@@ -11,16 +11,18 @@ body {
 
   --nav-header-height: 4rem;
 
-  --main-color-800: #3c3c3c;
-  --main-color-700: #4d4d4d;
-  --main-color-600: #636363;
-  --main-color-500: #7d7c7c;
-  --main-color-400: #9d9d9d;
-  --main-color-300: #b4b4b4;
-  --secondary-color-500: #60c7c0;
-  --secondary-color-600: #499f99;
-  --secondary-color-700: #377a76;
-  --secondary-color-1000: rgb(33, 73, 70);
+  --main-color-700: #00796b;
+  --main-color-600: #00897b;
+  --main-color-500: #009688;
+  --main-color-400: #26a69a;
+  --main-color-300: #4db6ac;
+
+  --secondary-color-400: #c9c9c9;
+  --secondary-color-500: #9e9e9e;
+  --secondary-color-600: #757575;
+  --secondary-color-700: #616161;
+  --secondary-color-800: #424242;
+  --secondary-color-900: #313131;
 
   --error-100: #f1acc9;
   --error-300: #ef4343;
@@ -60,10 +62,9 @@ button {
 
 main {
   width: 100%;
-  height: fit-content;
   min-height: calc(100vh - var(--nav-header-height));
   margin-top: var(--nav-header-height);
-  background-color: var(--main-color-600);
+  background-color: var(--secondary-color-500);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -89,11 +90,9 @@ main {
 footer {
   width: 100%;
   height: 5rem;
-  background-color: #499f99;
-}
-
-@media (min-height: 768px) {
-  main {
-    height: calc(100vh - var(--nav-header-height));
-  }
+  background-color: var(--main-color-500);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
