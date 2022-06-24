@@ -14,19 +14,17 @@ interface Props {
 const NavigationLinks: React.FC<Props> = props => {
   const UICtx = useContext(UIContext);
 
-  const clickLinkHandler = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).localName !== "ul") {
-      UICtx.toggleMobileMenu();
-    }
+  const clickLinkHandler = () => {
+    UICtx.toggleMobileMenu();
   };
 
   // MOBILE NAVIGATION LINKS
   if (props.forMobileMenu) {
     return (
       <IconContext.Provider value={{ className: classes.icons }}>
-        <ul className={classes.mobileLinks} onClick={clickLinkHandler}>
+        <ul className={classes.mobileLinks}>
           {linksData.map(link => (
-            <li key={link.id}>
+            <li key={link.id} onClick={clickLinkHandler}>
               <NavLink to={link.path}>
                 {link.icon}
                 <span className={classes.title}>{link.title}</span>

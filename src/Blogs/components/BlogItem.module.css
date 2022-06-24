@@ -1,6 +1,6 @@
 .card {
-  min-height: 20rem;
-  max-width: 25rem;
+  /* min-height: 20rem; */
+  max-width: 20rem;
   margin: 0 auto;
   overflow: hidden;
   background-color: var(--secondary-color-900);
