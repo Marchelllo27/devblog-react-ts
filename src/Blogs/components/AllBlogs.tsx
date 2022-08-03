@@ -10,15 +10,9 @@ interface Props {
 
 const AllBlogs: React.FC<Props> = props => {
   return (
-    <Grid
-      container
-      spacing={4}
-      justifyContent="center"
-      className={classes.gridContainer}
-      component="ul"
-    >
+    <Grid container spacing={4} justifyContent="center" className={classes.gridContainer} component="ul">
       {props.blogs.map(blog => (
-        <Grid item xs={12} sm={6} md={4} lg={3} component="li">
+        <Grid key={blog.id} item xs={12} sm={6} md={4} lg={3} component="li">
           <BlogItem content={blog} />
         </Grid>
       ))}

@@ -4,13 +4,11 @@ import LoginForm from "../components/LoginForm";
 import { FormikHelpers } from "formik";
 
 const Auth: React.FC = props => {
-  const submitFormHandler = (
-    values: ValuesTypes,
-    actions: FormikHelpers<ValuesTypes>
-  ) => {
+  const submitFormHandler = async (values: ValuesTypes, actions: FormikHelpers<ValuesTypes>) => {
     // http request to find user
-    console.log(values);
-    console.log(actions);
+
+    const response = await fetch("http://localhost:4000/api/users");
+    console.log(response);
     actions.resetForm();
   };
 

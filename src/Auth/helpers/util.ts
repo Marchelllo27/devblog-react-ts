@@ -1,8 +1,8 @@
 import { FormikHelpers } from "formik";
 
 export interface FormValuesTypes {
-  firstname: string;
-  lastname: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -11,15 +11,13 @@ export interface FormValuesTypes {
 }
 
 export interface SignUpFormProps {
-  onSubmitForm: (
-    values: FormValuesTypes,
-    actions: FormikHelpers<FormValuesTypes>
-  ) => void;
+  error: string;
+  onSubmitForm: (values: FormValuesTypes, actions: FormikHelpers<FormValuesTypes>) => void;
 }
 
 export const initialValues: FormValuesTypes = {
-  firstname: "",
-  lastname: "",
+  firstName: "",
+  lastName: "",
   email: "",
   password: "",
   confirmPassword: "",

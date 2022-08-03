@@ -1,8 +1,8 @@
 import * as yup from "yup";
 
 let signUpSchema = yup.object().shape({
-  firstname: yup.string().required("Firstname is required"),
-  lastname: yup.string().required("Lastname is required"),
+  firstName: yup.string().required("Firstname is required"),
+  lastName: yup.string().required("Lastname is required"),
   email: yup.string().email("Email is not valid").required("Email is required"),
   password: yup
     .string()
