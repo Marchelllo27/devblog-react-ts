@@ -1,20 +1,32 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
-const initialAuthState = {
+interface IAuthState {
+  isAdmin: boolean;
+  isLogged: boolean;
+  token: string | null;
+}
+
+const initialAuthState: IAuthState = {
+  isAdmin: false,
   isLogged: false,
+  token: null,
 };
 
 const authSlice = createSlice({
   name: "auth",
   initialState: initialAuthState,
   reducers: {
-    login(state) {
+    login(state, action: PayloadAction<{ token: string; isAdmin: boolean }>) {
       state.isLogged = true;
+      state.token = action.payload.token;
+      state.isAdmin = action.payload.isAdmin;
     },
 
     logout(state) {
       state.isLogged = false;
+      state.isAdmin = false;
+      state.token = null;
     },
   },
 });

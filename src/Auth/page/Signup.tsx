@@ -17,20 +17,16 @@ const Signup = () => {
       });
     } catch (error) {
       if (error instanceof Error) {
-        return setError("Can't sign up you. Something went wrong on the server.");
+        return setError(error.message);
       }
     }
 
-    if (response.status === 400 && response.errors) {
+    if (response.errors) {
       const { param, msg } = response.errors[0];
       return actions.setFieldError(param, msg);
     }
 
-    if (response.status === 422 && response.message) {
-      return actions.setFieldError("email", response.message);
-    }
-
-    navigate("/");
+    navigate("/login");
     actions.resetForm();
   };
 

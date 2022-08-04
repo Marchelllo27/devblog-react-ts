@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { AiOutlineClose } from "react-icons/ai";
 import WebhookIcon from "@mui/icons-material/Webhook";
+import { useAppSelector } from "../../../hooks/redux";
 //Styles
 import classes from "./MainNavigation.module.css";
 //Components
@@ -13,10 +14,12 @@ import NavigationLinks from "./NavigationLinks";
 import UIContext from "../../../store/UIContext";
 
 const MainNavigation = () => {
+  const isLogged = useAppSelector(state => state.auth.isLogged);
+  const isAdmin = useAppSelector(state => state.auth.isAdmin);
   const UICtx = useContext(UIContext);
   const { toggleMobileMenu } = UICtx;
 
-  const backdrop = UICtx.showMenu && <Backdrop onClose={toggleMobileMenu} />;
+  const backdrop = UICtx.showMobileMenu && <Backdrop onClose={toggleMobileMenu} />;
 
   return (
     <header className={classes.header}>
@@ -26,24 +29,17 @@ const MainNavigation = () => {
         </Link>
       </div>
 
+      {isAdmin && isLogged && <p style={{ position: "absolute", top: "10%", left: "15%", color: "black" }}> Admin</p>}
+
       {/* MOBILE NAVIGATION */}
-      {!UICtx.showMenu ? (
-        <HiMenuAlt3
-          className={classes.hamburgerIcon}
-          onClick={toggleMobileMenu}
-        />
+      {!UICtx.showMobileMenu ? (
+        <HiMenuAlt3 className={classes.hamburgerIcon} onClick={toggleMobileMenu} />
       ) : (
-        <AiOutlineClose
-          className={classes.hamburgerIcon}
-          onClick={toggleMobileMenu}
-        />
+        <AiOutlineClose className={classes.hamburgerIcon} onClick={toggleMobileMenu} />
       )}
 
       {createPortal(backdrop, document.getElementById("backdrop")!)}
-      {createPortal(
-        <MobileMenu show={UICtx.showMenu} />,
-        document.getElementById("overlay")!
-      )}
+      {createPortal(<MobileMenu show={UICtx.showMobileMenu} />, document.getElementById("overlay")!)}
 
       {/* DESKTOP NAVIGATION */}
       <NavigationLinks />

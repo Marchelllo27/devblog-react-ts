@@ -7,22 +7,18 @@ interface ProviderProps {
 }
 
 const UIContextProvider: React.FC<ProviderProps> = props => {
-  const [showMenu, setShowMenu] = useState(false);
+  const [showMobileMenu, setShowMenu] = useState(false);
 
   const toggleMobileMenu = () => {
     setShowMenu(prevState => !prevState);
   };
 
   const contextValue: UIContextType = {
-    showMenu,
+    showMobileMenu,
     toggleMobileMenu,
   };
 
-  return (
-    <UIContext.Provider value={contextValue}>
-      {props.children}
-    </UIContext.Provider>
-  );
+  return <UIContext.Provider value={contextValue}>{props.children}</UIContext.Provider>;
 };
 
 export default UIContextProvider;

@@ -1,12 +1,12 @@
 import { createContext } from "react";
 
 export interface UIContextType {
-  showMenu: boolean;
+  showMobileMenu: boolean;
   toggleMobileMenu: () => void;
 }
 
 const UIContext = createContext<UIContextType>({
-  showMenu: false,
+  showMobileMenu: false,
   toggleMobileMenu: () => {},
 });
 

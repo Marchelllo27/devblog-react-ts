@@ -1,8 +1,11 @@
 import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
 import { IconContext } from "react-icons";
-import UIContext from "../../../store/UIContext";
+import { useAppSelector } from "../../../hooks/redux";
+import { useAppDispatch } from "../../../hooks/redux";
+import { logout } from "../../../store/slices/auth-slice";
 
+import UIContext from "../../../store/UIContext";
 // STYLES
 import classes from "./NavigationLinks.module.css";
 import linksData from "./NavLinksData";
@@ -12,18 +15,33 @@ interface Props {
 }
 
 const NavigationLinks: React.FC<Props> = props => {
+  const isLoggedIn = useAppSelector(state => state.auth.isLogged);
+  const dispatch = useAppDispatch();
+
   const UICtx = useContext(UIContext);
 
-  const clickLinkHandler = () => {
+  const clickLinkHandler = (e: React.MouseEvent) => {
+    if (e.currentTarget.textContent === "Log Out") {
+      dispatch(logout());
+    }
+
     UICtx.toggleMobileMenu();
+  };
+
+  const logOutHandler = () => {
+    dispatch(logout());
   };
 
   // MOBILE NAVIGATION LINKS
   if (props.forMobileMenu) {
+    const notLoggedInLinks = linksData.filter(link => link.showIfNotLoggedIn === true);
+    const loggedInLinks = linksData.filter(link => link.showIfLoggedIn === true);
+    const navLinks = isLoggedIn ? loggedInLinks : notLoggedInLinks;
+
     return (
       <IconContext.Provider value={{ className: classes.icons }}>
         <ul className={classes.mobileLinks}>
-          {linksData.map(link => (
+          {navLinks.map(link => (
             <li key={link.id} onClick={clickLinkHandler}>
               <NavLink to={link.path}>
                 {link.icon}
@@ -45,12 +63,22 @@ const NavigationLinks: React.FC<Props> = props => {
       <li>
         <NavLink to="/blogs">Blogs</NavLink>
       </li>
-      <li>
-        <NavLink to="/login">Login</NavLink>
-      </li>
-      <li>
-        <NavLink to="/signup">Sign Up</NavLink>
-      </li>
+
+      {!isLoggedIn && (
+        <>
+          <li>
+            <NavLink to="/login">Login</NavLink>
+          </li>
+          <li>
+            <NavLink to="/signup">Sign Up</NavLink>
+          </li>
+        </>
+      )}
+      {isLoggedIn && (
+        <li onClick={logOutHandler}>
+          <NavLink to="/">Log Out</NavLink>
+        </li>
+      )}
     </ul>
   );
 };
