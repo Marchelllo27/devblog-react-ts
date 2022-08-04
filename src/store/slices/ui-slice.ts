@@ -1,30 +1,36 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { RootState } from "../store";
+
+type TStatus = "error" | "warning" | "info" | "success";
 
 interface IUiState {
   showNotificationBar: boolean;
   text: string;
+  status: TStatus;
 }
 
 const initialUiSlice: IUiState = {
   showNotificationBar: false,
   text: "",
+  status: "info",
 };
 
 const uiSlice = createSlice({
   name: "ui",
   initialState: initialUiSlice,
   reducers: {
-    showNotificationBar(state, action: PayloadAction<string>) {
+    openNotificationBar(state, action: PayloadAction<{ text: string; status: TStatus }>) {
       state.showNotificationBar = true;
-      state.text = action.payload;
+      state.text = action.payload.text;
+      state.status = action.payload.status;
     },
     closeNotificationBar(state) {
       state.showNotificationBar = false;
+      state.text = "";
+      state.status = "info";
     },
   },
 });
 
-export const { showNotificationBar, closeNotificationBar } = uiSlice.actions;
+export const { openNotificationBar, closeNotificationBar } = uiSlice.actions;
 
 export default uiSlice.reducer;

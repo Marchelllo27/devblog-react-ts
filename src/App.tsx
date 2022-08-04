@@ -1,8 +1,5 @@
 import { Route, Routes } from "react-router-dom";
 
-// Redux
-import { useAppSelector } from "./hooks/redux";
-
 //Components
 import MainNavigation from "./shared/components/MainNavigation/MainNavigation";
 import HomePage from "./home/page/HomePage";
@@ -16,9 +13,6 @@ import SingleBlog from "./Blogs/page/SingleBlog";
 import NotificationBar from "./shared/UIElements/Notification-bar";
 
 function App() {
-  const showNotificationBar = useAppSelector(state => state.ui.showNotificationBar);
-  const textNotificationBar = useAppSelector(state => state.ui.text);
-
   return (
     <>
       <MainNavigation />
@@ -36,7 +30,7 @@ function App() {
         </Routes>
       </main>
       <footer>Copyright&copy; 2022</footer>
-      <NotificationBar open={showNotificationBar} text={textNotificationBar} />
+      <NotificationBar />
     </>
   );
 }

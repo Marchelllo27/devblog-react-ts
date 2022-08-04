@@ -1,22 +1,16 @@
-import React, { useState } from "react";
-import { useAppDispatch } from "../../hooks/redux";
+import React from "react";
 import { closeNotificationBar } from "../../store/slices/ui-slice";
-import { useAppSelector } from "../../hooks/redux";
+import { useAppDispatch, useAppSelector } from "../../hooks/redux";
 
 // MUI
-import Button from "@mui/material/Button";
+import Slide, { SlideProps } from "@mui/material/Slide";
 import Snackbar from "@mui/material/Snackbar";
-import IconButton from "@mui/material/IconButton";
-import CloseIcon from "@mui/icons-material/Close";
+import MuiAlert from "@mui/material/Alert";
 
-interface IBar {
-  open: boolean;
-  text: string;
-}
-
-const NotificationBar: React.FC<IBar> = props => {
+const NotificationBar: React.FC = props => {
   const showNotificationBar = useAppSelector(state => state.ui.showNotificationBar);
   const textForNotification = useAppSelector(state => state.ui.text);
+  const status = useAppSelector(state => state.ui.status);
   const dispatch = useAppDispatch();
 
   const handleClose = (event: React.SyntheticEvent | Event, reason?: string) => {
@@ -27,24 +21,23 @@ const NotificationBar: React.FC<IBar> = props => {
     dispatch(closeNotificationBar());
   };
 
-  const action = (
-    <React.Fragment>
-      <IconButton size="small" aria-label="close" color="inherit" onClick={handleClose}>
-        <CloseIcon fontSize="small" />
-      </IconButton>
-    </React.Fragment>
-  );
+  function SlideTransition(props: SlideProps) {
+    return <Slide {...props} direction="up" timeout={500} />;
+  }
 
   return (
-    <div>
-      <Snackbar
-        open={showNotificationBar}
-        autoHideDuration={8000}
-        onClose={handleClose}
-        message={textForNotification}
-        action={action}
-      />
-    </div>
+    <Snackbar
+      open={showNotificationBar}
+      autoHideDuration={8000}
+      onClose={handleClose}
+      TransitionComponent={SlideTransition}
+      // message={"some message"}
+      key={SlideTransition.name}
+    >
+      <MuiAlert elevation={6} variant="filled" onClose={handleClose} severity={status} sx={{ width: "100%" }}>
+        {textForNotification}
+      </MuiAlert>
+    </Snackbar>
   );
 };
 

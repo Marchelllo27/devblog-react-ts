@@ -16,9 +16,7 @@ const httpRequest = async (url: string, method: TMethod = "GET", body: TBody = n
 
   const responseData = await response.json();
 
-  if (responseData.errors) return { ...responseData, status: response.status };
-
-  if (!response.ok) {
+  if (!response.ok && !responseData.errors) {
     throw new Error(responseData.message);
   }
 
