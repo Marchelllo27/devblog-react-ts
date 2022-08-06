@@ -7,9 +7,17 @@ interface IAuthState {
   token: string | null;
 }
 
+interface IUser {
+  isAdmin: boolean;
+  token: string;
+}
+
+// GET UserData from localStorage
+const user: IUser = JSON.parse(localStorage.getItem("user")!);
+
 const initialAuthState: IAuthState = {
-  isAdmin: false,
-  isLogged: false,
+  isAdmin: user?.isAdmin || false,
+  isLogged: user?.token ? true : false,
   token: null,
 };
 
@@ -17,10 +25,10 @@ const authSlice = createSlice({
   name: "auth",
   initialState: initialAuthState,
   reducers: {
-    login(state, action: PayloadAction<{ token: string; isAdmin: boolean }>) {
+    login(state, action: PayloadAction<IUser>) {
       state.isLogged = true;
-      state.token = action.payload.token;
       state.isAdmin = action.payload.isAdmin;
+      state.token = action.payload.token;
     },
 
     logout(state) {

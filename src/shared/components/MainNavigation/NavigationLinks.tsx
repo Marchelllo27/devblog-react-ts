@@ -20,16 +20,18 @@ const NavigationLinks: React.FC<Props> = props => {
 
   const UICtx = useContext(UIContext);
 
-  const clickLinkHandler = (e: React.MouseEvent) => {
+  const mobileNavClickHandler = (e: React.MouseEvent) => {
     if (e.currentTarget.textContent === "Log Out") {
       dispatch(logout());
+      localStorage.removeItem("user");
     }
 
     UICtx.toggleMobileMenu();
   };
 
-  const logOutHandler = () => {
+  const desktopLogoutHandler = () => {
     dispatch(logout());
+    localStorage.removeItem("user");
   };
 
   // MOBILE NAVIGATION LINKS
@@ -42,7 +44,7 @@ const NavigationLinks: React.FC<Props> = props => {
       <IconContext.Provider value={{ className: classes.icons }}>
         <ul className={classes.mobileLinks}>
           {navLinks.map(link => (
-            <li key={link.id} onClick={clickLinkHandler}>
+            <li key={link.id} onClick={mobileNavClickHandler}>
               <NavLink to={link.path}>
                 {link.icon}
                 <span className={classes.title}>{link.title}</span>
@@ -75,7 +77,7 @@ const NavigationLinks: React.FC<Props> = props => {
         </>
       )}
       {isLoggedIn && (
-        <li onClick={logOutHandler}>
+        <li onClick={desktopLogoutHandler}>
           <NavLink to="/">Log Out</NavLink>
         </li>
       )}

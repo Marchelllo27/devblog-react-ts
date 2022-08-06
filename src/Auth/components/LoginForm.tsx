@@ -5,6 +5,7 @@ import { Field, Formik, Form, FormikHelpers } from "formik";
 import { Paper, Typography, Button } from "@mui/material";
 import { Box } from "@mui/system";
 import { AiOutlineUser } from "react-icons/ai";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // EXTRA IMPORTS
 import { loginSchemaValidation } from "../helpers/validationSchema";
@@ -50,7 +51,7 @@ const LoginForm: React.FC<LoginFormProps> = props => {
             <Field label="Password" name="password" required component={PasswordInput} />
 
             <Button variant="contained" className={classes.signupButton} type="submit" disabled={isSubmitting}>
-              Login!
+              {isSubmitting ? <CircularProgress /> : "Login!"}
             </Button>
             <p style={{ color: "red" }}>{props.error && props.error}</p>
           </Form>
