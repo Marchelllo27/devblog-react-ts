@@ -50,7 +50,6 @@ const SignupForm: React.FC<SignUpFormProps> = props => {
             <Button variant="contained" className={classes.signupButton} type="submit" disabled={isSubmitting}>
               {isSubmitting ? <CircularProgress color="primary" /> : "Sign Up!"}
             </Button>
-            {props.error && <p style={{ color: "red" }}>{props.error}</p>}
           </Form>
         )}
       </Formik>

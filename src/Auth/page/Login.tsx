@@ -24,12 +24,16 @@ const Auth: React.FC = () => {
     }
 
     if (error) {
-      console.log(error);
+      if (error && "data" in error) {
+        setErrorMsg(error.data.message);
+      }
     }
   }, [fetchedUserData, error, dispatch]);
 
   const submitFormHandler = async (values: ValuesTypes, actions: FormikHelpers<ValuesTypes>) => {
-    await startLoginUser(values);
+    const response = await startLoginUser(values);
+    // if (!response || response.error) return;
+
     navigate("/");
     actions.resetForm();
   };

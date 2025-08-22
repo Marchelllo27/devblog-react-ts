@@ -11,7 +11,6 @@ export interface FormValuesTypes {
 }
 
 export interface SignUpFormProps {
-  error: string;
   onSubmitForm: (values: FormValuesTypes, actions: FormikHelpers<FormValuesTypes>) => void;
 }
 

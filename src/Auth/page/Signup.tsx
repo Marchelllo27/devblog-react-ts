@@ -1,16 +1,13 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FormikHelpers } from "formik";
-
 // MY IMPORTS
-import { useAppDispatch, useAppSelector } from "../../hooks/redux";
+import { useAppDispatch } from "../../hooks/redux";
 import { openNotificationBar } from "../../store/slices/ui-slice";
 import SignupForm from "../components/SignupForm";
 import { FormValuesTypes } from "../helpers/util";
 import httpRequest from "../../utils/httpRequest";
 
 const Signup = () => {
-  const [error, setError] = useState("");
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -22,6 +19,7 @@ const Signup = () => {
       });
     } catch (error) {
       dispatch(openNotificationBar({ text: "Something went wrong, please try again.", status: "error" }));
+      return;
     }
 
     if (response.errors) {
@@ -33,7 +31,7 @@ const Signup = () => {
     actions.resetForm();
   };
 
-  return <SignupForm onSubmitForm={submitHandler} error={error} />;
+  return <SignupForm onSubmitForm={submitHandler} />;
 };
 
 export default Signup;
